@@ -46,7 +46,7 @@
         const container = document.getElementById('gallery-container');
 
         if (!keyword) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">Input something to search...</p>';
+            container.innerHTML = '<p style="text-align:center; width:100%;">Error: Please input something to search...</p>';
             return;
         }
 
@@ -56,7 +56,7 @@
         );
 
         if (filtered.length === 0) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">找不到符合的相片。</p>';
+            container.innerHTML = '<p style="text-align:center; width:100%;">Result: No model/place match. Change the keywords and search again...</p>';
             return;
         }
 
