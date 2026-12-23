@@ -46,7 +46,7 @@
         const container = document.getElementById('gallery-container');
 
         if (!keyword) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">請輸入搜尋關鍵字。</p>';
+            container.innerHTML = '<p style="text-align:center; width:100%;">Input something to search...</p>';
             return;
         }
 
@@ -99,8 +99,8 @@
 
     <!-- 新增的搜尋欄位區塊 (預設隱藏) -->
     <div id="search-container" style="display: none; text-align: center; margin: 20px 0;">
-        <label for="model-input">Search by model: </label>
-        <input type="text" id="model-input" placeholder="input keywords of name or place..." onkeypress="if(event.key === 'Enter') executeSearch()">
+        <label for="model-input">Search by model/place: </label>
+        <input type="text" id="model-input" style="width: 100%; max-width: 350px;" placeholder="input keywords of name or place..." onkeypress="if(event.key === 'Enter') executeSearch()">
         <button type="button" onclick="executeSearch()">Search</button>
     </div>
 
