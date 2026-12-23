@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-hk">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo album</title>
+    <!-- 引入外部 CSS 檔案 -->
+    <link rel="stylesheet" href="layout.css">
+</head>
+<script>
+    let allData = []; // 用來存儲從 JSON 讀取的原始資料
+
+    // 1. 初始化：載入 JSON 資料
+    async function initGallery() {
+        try {
+            const response = await fetch('data.json');
+            allData = await response.json();
+            filterYear('2026'); // 預設顯示 2026
+        } catch (error) {
+            console.error("載入 JSON 失敗:", error);
+        }
+    }
+
+    // 2. 篩選年份並更新畫面
+    function filterYear(year) {
+        // 切換到年份分頁時，隱藏搜尋框
+        document.getElementById('search-container').style.display = 'none';
+
+        const container = document.getElementById('gallery-container');
+        // 篩選出檔名符合該年份的資料
+        const filtered = allData.filter(item => item.src.includes(year));
+
+        renderGallery(filtered);
+    }
+
+    // 3. Search by Model：顯示搜尋介面
+    function SearchModel() {
+        // 顯示搜尋框並清空舊的相簿畫面與輸入框
+        document.getElementById('search-container').style.display = 'block';
+        document.getElementById('model-input').value = '';
+        document.getElementById('gallery-container').innerHTML = '';
+    }
+
+    // 4. 執行搜尋比對 (不分大小寫)
+    function executeSearch() {
+        const keyword = document.getElementById('model-input').value.trim().toLowerCase();
+        const container = document.getElementById('gallery-container');
+
+        if (!keyword) {
+            container.innerHTML = '<p style="text-align:center; width:100%;">請輸入搜尋關鍵字。</p>';
+            return;
+        }
+
+        // 從 allData 的 alt 欄位尋找符合的資料
+        const filtered = allData.filter(item => 
+            item.alt && item.alt.toLowerCase().includes(keyword)
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<p style="text-align:center; width:100%;">找不到符合的相片。</p>';
+            return;
+        }
+
+        renderGallery(filtered);
+    }
+
+    // 共用渲染函式：避免重複寫相同的 HTML 結構
+    function renderGallery(dataList) {
+        const container = document.getElementById('gallery-container');
+        container.innerHTML = dataList.map(item => `
+            <div class="item">
+                <img src="${item.src}" alt="${item.alt}">
+                <a href="${item.url}" target="_blank">${item.alt}</a>
+            </div>
+        `).join('');
+    }
+
+    // 啟動程式
+    initGallery();
+</script>
+
+<body>
+    <p class="title-text">Wilfred Kan Photography</p>
+
+    <!-- 控制器：使用相同的 name 屬性保證只能單選 -->
+    <input type="radio" name="tabs" id="tab1" onclick="filterYear('2023')">
+    <input type="radio" name="tabs" id="tab2" onclick="filterYear('2024')">
+    <input type="radio" name="tabs" id="tab3" onclick="filterYear('2025')">
+    <input type="radio" name="tabs" id="tab4" checked onclick="filterYear('2026')">
+    <input type="radio" name="tabs" id="tab5" onclick="SearchModel()">
+
+    <!-- 分頁標籤 (已修正 Search 對應至 tab5) -->
+    <div class="tabs-container">
+        <label for="tab1" class="tab-label">2023</label>
+        <label for="tab2" class="tab-label">2024</label>
+        <label for="tab3" class="tab-label">2025</label>
+        <label for="tab4" class="tab-label">2026</label>
+        <label for="tab5" class="tab-label">Search</label>
+    </div>
+
+    <!-- 新增的搜尋欄位區塊 (預設隱藏) -->
+    <div id="search-container" style="display: none; text-align: center; margin: 20px 0;">
+        <label for="model-input">Search by model: </label>
+        <input type="text" id="model-input" placeholder="輸入型號或關鍵字..." onkeypress="if(event.key === 'Enter') executeSearch()">
+        <button type="button" onclick="executeSearch()">Search</button>
+    </div>
+
+    <!-- 唯一的相簿容器 -->
+    <div class="gallery" id="gallery-container">
+        <!-- 這裡由 JavaScript 動態填入 -->
+    </div>
+
+    <p style="text-align: center; background-color: grey;">版權所有 &copy; 2020-<script>document.write(new Date().getFullYear())</script> Wilfred Kan. All Rights Reserved.</p>
+</body>
+</html>
