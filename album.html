@@ -3,67 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <title>Photo album</title>
-    <!-- ¤Ş¤J¥~³¡ CSS ÀÉ®× -->
+    <!-- å¼•å…¥å¤–éƒ¨ CSS æª”æ¡ˆ -->
     <link rel="stylesheet" href="layout.css">
 </head>
 <script>
-    let allData = []; // ¥Î¨Ó¦sÀx±q JSON Åª¨úªº­ì©l¸ê®Æ
+    let allData = []; // ç”¨ä¾†å­˜å„²å¾ JSON è®€å–çš„åŸå§‹è³‡æ–™
 
-    // 1. ªì©l¤Æ¡G¸ü¤J JSON ¸ê®Æ
+    // 1. åˆå§‹åŒ–ï¼šè¼‰å…¥ JSON è³‡æ–™
     async function initGallery() {
         try {
             const response = await fetch('data.json');
             allData = await response.json();
-            filterYear('2026'); // ¹w³]Åã¥Ü 2026
+            filterYear('2026'); // é è¨­é¡¯ç¤º 2026
         } catch (error) {
-            console.error("¸ü¤J JSON ¥¢±Ñ:", error);
+            console.error("è¼‰å…¥ JSON å¤±æ•—:", error);
         }
     }
 
-    // 2. ¿z¿ï¦~¥÷¨Ã§ó·sµe­±
+    // 2. ç¯©é¸å¹´ä»½ä¸¦æ›´æ–°ç•«é¢
     function filterYear(year) {
-        // ¤Á´«¨ì¦~¥÷¤À­¶®É¡AÁôÂÃ·j´M®Ø
+        // åˆ‡æ›åˆ°å¹´ä»½åˆ†é æ™‚ï¼Œéš±è—æœå°‹æ¡†
         document.getElementById('search-container').style.display = 'none';
 
         const container = document.getElementById('gallery-container');
-        // ¿z¿ï¥XÀÉ¦W²Å¦X¸Ó¦~¥÷ªº¸ê®Æ
+        // ç¯©é¸å‡ºæª”åç¬¦åˆè©²å¹´ä»½çš„è³‡æ–™
         const filtered = allData.filter(item => item.src.includes(year));
 
         renderGallery(filtered);
     }
 
-    // 3. Search by Model¡GÅã¥Ü·j´M¤¶­±
+    // 3. Search by Modelï¼šé¡¯ç¤ºæœå°‹ä»‹é¢
     function SearchModel() {
-        // Åã¥Ü·j´M®Ø¨Ã²MªÅÂÂªº¬ÛÃ¯µe­±»P¿é¤J®Ø
+        // é¡¯ç¤ºæœå°‹æ¡†ä¸¦æ¸…ç©ºèˆŠçš„ç›¸ç°¿ç•«é¢èˆ‡è¼¸å…¥æ¡†
         document.getElementById('search-container').style.display = 'block';
         document.getElementById('model-input').value = '';
         document.getElementById('gallery-container').innerHTML = '';
     }
 
-    // 4. °õ¦æ·j´M¤ñ¹ï (¤£¤À¤j¤p¼g)
+    // 4. åŸ·è¡Œæœå°‹æ¯”å° (ä¸åˆ†å¤§å°å¯«)
     function executeSearch() {
         const keyword = document.getElementById('model-input').value.trim().toLowerCase();
         const container = document.getElementById('gallery-container');
 
         if (!keyword) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">½Ğ¿é¤J·j´MÃöÁä¦r¡C</p>';
+            container.innerHTML = '<p style="text-align:center; width:100%;">è«‹è¼¸å…¥æœå°‹é—œéµå­—ã€‚</p>';
             return;
         }
 
-        // ±q allData ªº alt Äæ¦ì´M§ä²Å¦Xªº¸ê®Æ
+        // å¾ allData çš„ alt æ¬„ä½å°‹æ‰¾ç¬¦åˆçš„è³‡æ–™
         const filtered = allData.filter(item => 
             item.alt && item.alt.toLowerCase().includes(keyword)
         );
 
         if (filtered.length === 0) {
-            container.innerHTML = '<p style="text-align:center; width:100%;">§ä¤£¨ì²Å¦Xªº¬Û¤ù¡C</p>';
+            container.innerHTML = '<p style="text-align:center; width:100%;">æ‰¾ä¸åˆ°ç¬¦åˆçš„ç›¸ç‰‡ã€‚</p>';
             return;
         }
 
         renderGallery(filtered);
     }
 
-    // ¦@¥Î´è¬V¨ç¦¡¡GÁ×§K­«½Æ¼g¬Û¦Pªº HTML µ²ºc
+    // å…±ç”¨æ¸²æŸ“å‡½å¼ï¼šé¿å…é‡è¤‡å¯«ç›¸åŒçš„ HTML çµæ§‹
     function renderGallery(dataList) {
         const container = document.getElementById('gallery-container');
         container.innerHTML = dataList.map(item => `
@@ -74,21 +74,21 @@
         `).join('');
     }
 
-    // ±Ò°Êµ{¦¡
+    // å•Ÿå‹•ç¨‹å¼
     initGallery();
 </script>
 
 <body>
     <p class="title-text">Wilfred Kan Photography</p>
 
-    <!-- ±±¨î¾¹¡G¨Ï¥Î¬Û¦Pªº name Äİ©Ê«OÃÒ¥u¯à³æ¿ï -->
+    <!-- æ§åˆ¶å™¨ï¼šä½¿ç”¨ç›¸åŒçš„ name å±¬æ€§ä¿è­‰åªèƒ½å–®é¸ -->
     <input type="radio" name="tabs" id="tab1" onclick="filterYear('2023')">
     <input type="radio" name="tabs" id="tab2" onclick="filterYear('2024')">
     <input type="radio" name="tabs" id="tab3" onclick="filterYear('2025')">
     <input type="radio" name="tabs" id="tab4" checked onclick="filterYear('2026')">
     <input type="radio" name="tabs" id="tab5" onclick="SearchModel()">
 
-    <!-- ¤À­¶¼ĞÅÒ (¤w­×¥¿ Search ¹ïÀ³¦Ü tab5) -->
+    <!-- åˆ†é æ¨™ç±¤ (å·²ä¿®æ­£ Search å°æ‡‰è‡³ tab5) -->
     <div class="tabs-container">
         <label for="tab1" class="tab-label">2023</label>
         <label for="tab2" class="tab-label">2024</label>
@@ -97,18 +97,18 @@
         <label for="tab5" class="tab-label">Search</label>
     </div>
 
-    <!-- ·s¼Wªº·j´MÄæ¦ì°Ï¶ô (¹w³]ÁôÂÃ) -->
+    <!-- æ–°å¢çš„æœå°‹æ¬„ä½å€å¡Š (é è¨­éš±è—) -->
     <div id="search-container" style="display: none; text-align: center; margin: 20px 0;">
         <label for="model-input">Search by model: </label>
-        <input type="text" id="model-input" placeholder="¿é¤J«¬¸¹©ÎÃöÁä¦r..." onkeypress="if(event.key === 'Enter') executeSearch()">
+        <input type="text" id="model-input" placeholder="input keywords of name or place..." onkeypress="if(event.key === 'Enter') executeSearch()">
         <button type="button" onclick="executeSearch()">Search</button>
     </div>
 
-    <!-- °ß¤@ªº¬ÛÃ¯®e¾¹ -->
+    <!-- å”¯ä¸€çš„ç›¸ç°¿å®¹å™¨ -->
     <div class="gallery" id="gallery-container">
-        <!-- ³o¸Ì¥Ñ JavaScript °ÊºA¶ñ¤J -->
+        <!-- é€™è£¡ç”± JavaScript å‹•æ…‹å¡«å…¥ -->
     </div>
 
-    <p style="text-align: center; background-color: grey;">ª©Åv©Ò¦³ &copy; 2020-<script>document.write(new Date().getFullYear())</script> Wilfred Kan. All Rights Reserved.</p>
+    <p style="text-align: center; background-color: grey;">ç‰ˆæ¬Šæ‰€æœ‰ &copy; 2020-<script>document.write(new Date().getFullYear())</script> Wilfred Kan. All Rights Reserved.</p>
 </body>
 </html>
