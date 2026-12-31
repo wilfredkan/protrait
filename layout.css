@@ -111,6 +111,17 @@ input[type="radio"] {
   text-align: center;
 }
 
+/* 設定頂部固定區塊 */
+.sticky-header {
+    position: sticky;
+    top: 0;                  /* 貼齊視窗最頂端 */
+    z-index: 1000;           /* 確保圖層在最上層，不會被相片遮住 */
+    background-color: #ffffff; /* 必須設定背景色（請改成你網頁的背景色），否則捲動時後面的相片會透出來 */
+    padding-top: 10px;
+    padding-bottom: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 加上微弱陰影，增加層次感（可選） */
+}
+
 /* 手機版適應 */
 @media (max-width: 600px) {
     .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
