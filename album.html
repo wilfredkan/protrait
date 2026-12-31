@@ -79,6 +79,7 @@
 </script>
 
 <body>
+   <div class="sticky-header"> 
     <p class="title-text">Wilfred Kan Photography</p>
 
     <!-- 控制器：使用相同的 name 屬性保證只能單選 -->
@@ -88,7 +89,7 @@
     <input type="radio" name="tabs" id="tab4" checked onclick="filterYear('2026')">
     <input type="radio" name="tabs" id="tab5" onclick="SearchModel()">
 
-    <!-- 分頁標籤 (已修正 Search 對應至 tab5) -->
+    <!-- 分頁標籤 -->
     <div class="tabs-container">
         <label for="tab1" class="tab-label">2023</label>
         <label for="tab2" class="tab-label">2024</label>
@@ -97,12 +98,13 @@
         <label for="tab5" class="tab-label">Search</label>
     </div>
 
-    <!-- 新增的搜尋欄位區塊 (預設隱藏) -->
+    <!-- 搜尋欄位區塊 (預設隱藏) -->
     <div id="search-container" style="display: none; text-align: center; margin: 20px 0;">
         <label for="model-input">Search by model/place: </label>
         <input type="text" id="model-input" style="width: 100%; max-width: 350px;" placeholder="input keywords of name or place..." onkeypress="if(event.key === 'Enter') executeSearch()">
         <button type="button" onclick="executeSearch()">Search</button>
     </div>
+   </div>    
 
     <!-- 唯一的相簿容器 -->
     <div class="gallery" id="gallery-container">
